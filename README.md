@@ -1,5 +1,0 @@
-# obsidian-pomodoro-timer-forked
-Goodtime Bridge v0.2 — upgrade with Obsidian disabled.
-Run python install-goodtime.py /path/to/main.js. The installer removes the old appended bridge and backs up the current bundle. Do not append the extension manually to an already patched bundle.
-Settings are now appended to the original Pomodoro plugin page. Set Log File to Daily, then enable Override daily note location if desired. Use a Moment filename format, e.g. YYYY-MM-DD or YYYY/MM/YYYY-MM-DD. Newly created override notes are blank. Import duration unit defaults to minutes; select the unit used in your export. Export remains in minutes.
-Manual import previews new, skipped and conflicting records. Conflicts are skipped, not overwritten. Same end timestamp and break status with a different ID is considered a potential edit. No automatic matching of edited timestamps. Automatic scan reads the Markdown marker index once per batch, not once per file. No cross-device atomicity. No native Goodtime restore guarantee. Tested parser only, not in Obsidian.

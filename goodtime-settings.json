@@ -1,0 +1,22 @@
+{
+  "folder": "Goodtime/inbox",
+  "auto": true,
+  "includeNotes": true,
+  "includeArchived": true,
+  "labels": {
+    "New label": {
+      "tag": "",
+      "name": "",
+      "path": ""
+    }
+  },
+  "dailyOverride": true,
+  "dailyFolder": "2 - Learn/02 Journal/Daily",
+  "dailyFormat": "YYYY-MM-DD",
+  "durationUnit": "minutes",
+  "dailySection": true,
+  "dailyHeading": "Goodtime sessions",
+  "taskSection": true,
+  "taskHeading": "Pomodoro sessions",
+  "flowRatio": 5
+}

@@ -1,6 +1,6 @@
 {
-  "workLen": 25,
-  "breakLen": 5,
+  "workLen": 1,
+  "breakLen": 1,
   "autostart": false,
   "continueAfterZero": true,
   "useStatusBarTimer": true,
@@ -13,7 +13,7 @@
   "logPath": "",
   "logLevel": "ALL",
   "logTemplate": "",
-  "logFormat": "VERBOSE",
+  "logFormat": "CUSTOM",
   "useSystemNotification": false,
   "taskFormat": "TASKS",
   "lowFps": false

@@ -18,5 +18,15 @@
   "dailyHeading": "Goodtime sessions",
   "taskSection": true,
   "taskHeading": "Pomodoro sessions",
-  "flowRatio": 5
+  "flowRatio": 5,
+  "defaultTaskPath": "2 - Learn/01 Tasks/01 Tasks.md",
+  "defaultTaskName": "TickTick",
+  "timerMode": "pomodoro",
+  "accent": "#6c9e78",
+  "restColor": "#6899c9",
+  "timerSize": 42,
+  "compactUI": true,
+  "flowFace": "ring",
+  "timerFont": "inherit",
+  "lastPath": "2 - Learn/02 Journal/Daily/2026-11-28.md"
 }

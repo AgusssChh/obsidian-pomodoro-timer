@@ -9,8 +9,8 @@ for token in ('var PomodoroTimerPlugin = class','var Logger = class','continueAf
 # Fix the existing infinite-mode state typo, if present.
 s=s.replace('if (!s.continueAfterZero) {','if (!state.continueAfterZero) {')
 ext=Path(__file__).with_name('goodtime-extension.js').read_text(encoding='utf-8')
-b=p.with_name(p.name+'.before-goodtime-v03'); i=1
-while b.exists(): b=p.with_name(p.name+'.before-goodtime-v03.'+str(i)); i+=1
+b=p.with_name(p.name+'.before-goodtime-v031'); i=1
+while b.exists(): b=p.with_name(p.name+'.before-goodtime-v031.'+str(i)); i+=1
 shutil.copy2(p,b)
 t=p.with_name(p.name+'.goodtime.tmp.js'); t.write_text(s+'\n'+ext,encoding='utf-8')
 try:

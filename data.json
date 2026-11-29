@@ -13,7 +13,7 @@
   "logPath": "",
   "logLevel": "ALL",
   "logTemplate": "",
-  "logFormat": "VERBOSE",
+  "logFormat": "SIMPLE",
   "useSystemNotification": false,
   "taskFormat": "TASKS",
   "lowFps": false

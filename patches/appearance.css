@@ -1,0 +1,103 @@
+/* v0.6 shared clock and dense layouts — scoped to this plugin. */
+.gt06-original[hidden], .gt06-timer [hidden], .gt06-chart-tooltip[hidden], .gt06-settings [hidden] {display:none!important;}
+.gt06-timer {width:100%;min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;container-type:inline-size;padding:10px 3px 12px;}
+.gt06-timer.gt06-compact {gap:3px;padding:3px 1px 4px;}
+.gt06-mode {display:flex;gap:3px;width:100%;}
+.gt06-mode button {flex:1;min-width:0;padding:5px 3px;font-size:var(--font-ui-small);white-space:nowrap;}
+.gt06-compact .gt06-mode button {height:26px;padding:2px 3px;}
+.gt06-clock {width:min(100%,var(--gt06-clock-size,232px));aspect-ratio:1;display:grid;grid-template-columns:1fr;grid-template-rows:1fr;place-items:center;position:relative;min-width:0;container-type:inline-size;flex:none;}
+.gt06-clock > .gt06-ring {width:100%;height:100%;grid-area:1/1;display:block;overflow:visible;}
+.gt06-clock-face {grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,3cqw,8px);width:87%;min-width:0;text-align:center;color:var(--gt06-clock-color,var(--text-normal));font-family:var(--gt06-clock-font,inherit);}
+.gt06-clock-phase {text-transform:uppercase;font-size:clamp(9px,6cqw,13px);letter-spacing:.07em;line-height:1.2;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gt06-clock-digits {font-size:clamp(12px,14cqw,var(--gt06-digit-size,42px));font-weight:650;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;letter-spacing:-.035em;}
+.gt06-clock-status {font-size:clamp(8px,5cqw,11px);color:var(--text-muted);line-height:1.2;}
+.gt06-clock.gt06-no-ring {aspect-ratio:auto;min-height:78px;}
+.gt06-compact .gt06-clock.gt06-no-ring {min-height:57px;}
+.gt06-statline {width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:var(--font-ui-small);color:var(--text-muted);padding:0 5px;}
+.gt06-stat-value {font-variant-numeric:tabular-nums;color:var(--text-normal);font-weight:600;white-space:nowrap;}
+.gt06-toolbar {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:100%;margin:1px 0;}
+.gt06-icon {position:relative;display:inline-flex;justify-content:center;align-items:center;flex:none;width:34px;height:34px;padding:0!important;border-radius:7px;background:transparent;color:var(--text-muted);box-shadow:none!important;overflow:visible;}
+.gt06-icon svg {width:17px;height:17px;}
+.gt06-icon:hover,.gt06-icon:focus-visible,.gt06-icon.is-active {color:var(--interactive-accent);background:var(--background-modifier-hover);}
+.gt06-icon:disabled {opacity:.38;cursor:default;}
+.gt06-compact .gt06-icon {width:27px;height:27px;border-radius:5px;}
+.gt06-compact .gt06-icon svg {width:15px;height:15px;}
+.gt06-compact .gt06-toolbar {gap:1px;}
+/* No native title delay. Accessible names are retained even with touch input. */
+@media (hover:hover) {.gt06-icon[data-gt-tip]:not(:disabled):hover::after,.gt06-icon[data-gt-tip]:focus-visible::after {content:attr(data-gt-tip);position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);z-index:50;max-width:160px;width:max-content;white-space:normal;background:var(--background-secondary);border:1px solid var(--background-modifier-border);color:var(--text-normal);font-size:11px;font-weight:400;line-height:1.2;padding:4px 6px;border-radius:5px;box-shadow:var(--shadow-s);pointer-events:none;transition:none;}}
+.gt06-toolbar .gt06-icon:first-child::after {left:0;transform:none;}
+.gt06-toolbar .gt06-icon:last-child::after {left:auto;right:0;transform:none;}
+.gt06-session,.gt06-quick-options,.gt06-task-panel {width:100%;min-width:0;box-sizing:border-box;}
+.gt06-session {border-top:1px solid var(--background-modifier-border);padding-top:6px;}
+.gt06-compact .gt06-session {padding-top:2px;}
+.gt06-inline {display:flex;align-items:center;justify-content:space-between;gap:5px;margin:4px 0;font-size:var(--font-ui-small);min-width:0;}
+.gt06-inline > span:first-child {flex:0 1 auto;min-width:0;overflow-wrap:anywhere;color:var(--text-muted);}
+.gt06-inline select,.gt06-inline input:not([type=checkbox]) {flex:1;min-width:0;max-width:100%;}
+.gt06-inline input[type=number] {flex:0 1 75px;width:75px;}
+.gt06-inline input[type=checkbox] {margin:0;}
+.gt06-compact .gt06-inline {margin:1px 0;gap:3px;}
+.gt06-compact .gt06-inline select,.gt06-compact .gt06-inline input:not([type=checkbox]) {height:24px;padding-top:0;padding-bottom:0;font-size:12px;}
+.gt06-task-caption {color:var(--text-faint);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0;}
+.gt06-quick-options {border:1px solid var(--background-modifier-border);border-radius:7px;padding:7px;}
+.gt06-compact .gt06-quick-options {padding:3px;}
+.gt06-task-panel {margin:4px 0!important;}
+.gt06-task-panel.gt06-compact {margin:1px 0!important;}
+.gt06-task-panel.gt06-compact .pomodoro-tasks-header-title,.gt06-task-panel.gt06-compact .pomodoro-tasks-item,.gt06-task-panel.gt06-compact .pomodoro-tasks-filters {padding:3px 5px!important;}
+.gt06-task-panel.gt06-compact .pomodoro-tasks-item-desc p {height:auto!important;max-height:2.2em;margin:0!important;}
+.gt06-settings-nav {display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 12px;border-bottom:1px solid var(--background-modifier-border);}
+.gt06-settings-nav button {font-size:var(--font-ui-small);padding:4px 8px;}
+.gt06-settings-body h3 {font-size:var(--font-ui-medium);margin:18px 0 5px;}
+.gt06-settings-body .setting-item-control {min-width:0;flex-wrap:wrap;gap:5px;}
+.gt06-settings-body input,.gt06-settings-body textarea,.gt06-settings-body select {max-width:100%;}
+.gt06-settings-body input[type=number] {max-width:90px;}
+.gt06-settings-body .gt06-reset {width:24px;height:24px;}
+.gt06-settings-body .gt06-reset svg {width:14px;height:14px;}
+.gt06-help {font-size:var(--font-ui-small);color:var(--text-muted);margin:4px 0 8px;}
+.gt06-mapping {border:1px solid var(--background-modifier-border);padding:6px 10px;margin:7px 0;border-radius:7px;}
+.gt06-mapping h4 {margin:4px 0;}
+.gt06-mapping details summary {cursor:pointer;color:var(--text-muted);}
+.gt06-mapping small {color:var(--text-faint);}
+.gt06-template-row {display:flex;flex-wrap:wrap;}
+.gt06-template-row .setting-item-info,.gt06-template-row .setting-item-control {flex:1 1 100%;width:100%;}
+.gt06-template-row textarea {width:100%;min-height:90px;resize:vertical;font-family:var(--font-monospace);}
+.gt06-chips {display:flex;gap:4px;flex-wrap:wrap;margin:5px 0;}
+.gt06-chips button {cursor:grab;font-size:11px;padding:3px 6px;min-height:24px;}
+.gt06-template-preview,.gt06-diagnostics {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:300px;overflow:auto;padding:6px;}
+.gt06-delete-list {max-height:40vh;overflow-y:auto;border:1px solid var(--background-modifier-border);border-radius:6px;}
+.gt06-delete-row {display:flex;gap:8px;align-items:center;padding:6px 7px;border-bottom:1px solid var(--background-modifier-border);font-size:var(--font-ui-small);overflow-wrap:anywhere;}
+.gt06-delete-row input {flex:none;}
+.gt06-delete-preview {max-height:200px;overflow:auto;}
+.gt06-delete-preview p {margin:3px 0;overflow-wrap:anywhere;}
+.gt06-dashboard {min-width:0;overflow:auto;}
+.gt06-dashboard-controls .setting-item {flex-wrap:wrap;gap:4px;}
+.gt06-dashboard-controls .setting-item-control {min-width:0;flex-wrap:wrap;gap:4px;}
+.gt06-dashboard-controls input,.gt06-dashboard-controls select {max-width:100%;}
+.gt06-dashboard.gt06-compact {padding:5px!important;}
+.gt06-dashboard.gt06-compact h2,.gt06-dashboard.gt06-compact h3 {margin:4px 0 2px!important;line-height:1.2;}
+.gt06-dashboard.gt06-compact .gt06-dashboard-body {gap:3px!important;}
+.gt06-dashboard.gt06-compact .gt06-dashboard-body > div[style*="grid-template-columns"] {gap:3px!important;grid-template-columns:repeat(auto-fit,minmax(95px,1fr))!important;}
+.gt06-dashboard.gt06-compact .gt06-dashboard-body > div[style*="grid-template-columns"] > div {padding:4px!important;border-radius:5px!important;}
+.gt06-dashboard.gt06-compact .gt06-dashboard-body > div[style*="grid-template-columns"] > div > h3 {font-size:var(--font-ui-medium)!important;}
+.gt06-dashboard.gt06-compact .setting-item {padding:3px 0!important;}
+.gt06-dashboard.gt06-compact .setting-item-name {font-size:var(--font-ui-small);}
+.gt06-dashboard.gt06-compact .setting-item-control button,.gt06-dashboard.gt06-compact .setting-item-control select,.gt06-dashboard.gt06-compact .setting-item-control input {height:25px;font-size:12px;padding:2px 5px;}
+.gt06-chart-host {min-width:0;display:flex;flex-direction:column;gap:3px;}
+.gt06-chart-canvas {position:relative;min-width:0;}
+.gt06-chart-canvas > svg {width:100%;height:auto;display:block;max-height:420px;overflow:visible;}
+.gt06-compact .gt06-chart-canvas > svg {max-height:270px;}
+.gt06-chart-canvas svg [tabindex]:focus-visible {outline:none;stroke:var(--interactive-accent);stroke-width:1.2px;}
+.gt06-chart-legend {display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:12px;color:var(--text-muted);}
+.gt06-chart-legend > span,.gt06-legend-item {display:inline-flex;gap:5px;align-items:center;}
+.gt06-legend-item {font-size:11px;min-height:20px;white-space:normal;}
+.gt06-swatch {display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;}
+.gt06-chart-tooltip {position:absolute;z-index:12;pointer-events:none;min-width:112px;max-width:100%;box-sizing:border-box;border:1px solid var(--background-modifier-border);background:var(--background-primary);color:var(--text-normal);padding:6px 8px;border-radius:7px;box-shadow:var(--shadow-s);font-size:11px;line-height:1.35;transition:none!important;animation:none!important;}
+.gt06-chart-tooltip > strong {display:block;margin-bottom:3px;}
+.gt06-tip-row,.gt06-tip-total {display:flex;gap:5px;align-items:center;justify-content:space-between;}
+.gt06-tip-row b {margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.gt06-tip-total {border-top:1px solid var(--background-modifier-border);margin-top:4px;padding-top:3px;}
+.gt06-history-scroll {overflow-x:auto;max-width:100%;}
+.gt06-history,.gt06-chart-table {width:100%;border-collapse:collapse;font-size:var(--font-ui-small);}
+.gt06-history th,.gt06-history td,.gt06-chart-table th,.gt06-chart-table td {padding:5px 4px;text-align:left;border-bottom:1px solid var(--background-modifier-border);}
+.gt06-history-actions {white-space:nowrap;}
+.gt06-history-actions .gt06-icon {width:25px;height:25px;}
+.gt06-compact .gt06-history td,.gt06-compact .gt06-history th,.gt06-compact .gt06-chart-table td {padding:2px 3px;font-size:11px;}

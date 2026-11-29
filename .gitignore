@@ -1,0 +1,15 @@
+data.json
+goodtime-settings.json
+goodtime-session-index.json*
+goodtime-flow-state.json
+goodtime-native-state.json
+goodtime-pending.json
+goodtime-debug*.json
+goodtime-migration-*.json
+
+goodtime-export-*.csv
+goodtime-export-*.json
+focus-history-*.json
+
+main.js.before-goodtime*
+__pycache__/

@@ -39,3 +39,21 @@ If your plugin does not need CSS, delete this file.
     overflow: hidden;
     line-break: anywhere;
 }
+
+/* v0.5 responsive shared appearance */
+.gt-pomo-clock {container-type:inline-size; min-width:0; width:100%;}
+.gt-pomo-clock .container {min-width:0!important;}
+.gt-pomo-clock .timer-text {font-size:clamp(18px,12cqw,var(--gt-pomo-size,42px))!important;line-height:1.1;margin:0!important;}
+.gt-pomo-clock .timer-display {padding:8px!important;}
+.gt-pomo-clock.gt-digits .timer > svg {visibility:hidden;}
+.gt-session-controls .setting-item {flex-wrap:wrap;gap:4px;}
+.gt-session-controls .setting-item-control {min-width:0;max-width:100%;}
+.gt-session-controls input {max-width:100%;}
+
+.gt-pomo-clock .container {height:auto!important;}
+.gt-pomo-clock .timer:not(svg) {width:min(100%,220px)!important;height:auto!important;aspect-ratio:1;}
+.gt-pomo-clock .timer > svg {width:100%;height:100%;}
+.gt-pomo-clock .timer-display {height:100%!important;}
+.gt-shared-task-panel {margin-top:8px!important;width:100%;min-width:0;}
+.gt-conflict {border-bottom:1px solid var(--background-modifier-border);padding:8px 0;}
+.gt-session-controls select {max-width:100%;}

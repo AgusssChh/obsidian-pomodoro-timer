@@ -161,3 +161,42 @@ If your plugin does not need CSS, delete this file.
 .gt06-history-actions {white-space:nowrap;}
 .gt06-history-actions .gt06-icon {width:25px;height:25px;}
 .gt06-compact .gt06-history td,.gt06-compact .gt06-history th,.gt06-compact .gt06-chart-table td {padding:2px 3px;font-size:11px;}
+
+/* v0.7 — shared TASK / FILE panels and comments. Scoped to avoid affecting
+   note-editor checkboxes, other plugin views, and user theme styles. */
+.gt07-task-panel { min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.gt07-task-panel[hidden] { display: none !important; }
+.gt07-task-panel h4 { margin: 6px 0 2px; font-size: var(--font-ui-smaller); font-weight: 650; color: var(--text-muted); letter-spacing: .05em; }
+.gt07-task-header { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.gt07-task-file { display: block; flex: 1 1 0; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.gt07-selected, .gt07-file-tasks { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.gt07-task-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 3px; padding: 5px 6px; border: 1px solid var(--background-modifier-border); border-radius: 6px; min-width: 0; }
+.gt07-task-body { flex: 1 1 80px; min-width: 0; max-width: 100%; }
+.gt07-task-body > small, .gt07-history-note { display: block; font-size: var(--font-ui-smaller); color: var(--text-muted); overflow-wrap: anywhere; }
+.gt07-task-markdown { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal; font-size: var(--font-ui-small); line-height: 1.35; }
+.gt07-task-markdown p { margin: 0; }
+.gt07-task-markdown pre, .gt07-task-markdown img, .gt07-task-markdown table { max-width: 100%; }
+.gt07-task-markdown pre { overflow: auto; }
+.gt07-task-row .gt06-icon { flex: 0 0 26px; width: 26px; height: 26px; padding: 3px; }
+.gt07-task-row .gt06-icon svg { width: 15px; height: 15px; }
+.gt07-task-role { color: var(--text-accent); align-self: center; }
+.gt07-task-filters { display: flex; flex-wrap: wrap; gap: 3px; }
+.gt07-task-filters button { flex: 1 1 auto; min-width: 0; font-size: var(--font-ui-smaller); padding-inline: 5px; }
+.gt07-task-search { min-width: 0; width: 100%; }
+.gt07-task-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: var(--font-ui-smaller); }
+.gt07-task-heading label { flex: 1 1 80px; }
+.gt07-task-heading select { flex: 1 1 120px; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.gt07-comment-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.gt07-comment-row textarea { min-height: 28px; min-width: 0; flex: 1 1 0; width: 100%; resize: vertical; font-size: var(--font-ui-small); line-height: 1.3; }
+.gt07-comment-row .gt06-icon { flex: 0 0 28px; }
+.gt07-phase-button { background: transparent !important; border: 0; box-shadow: none !important; height: auto; min-height: 0; padding: 0 3px; color: inherit; font-size: inherit; }
+.gt07-phase-button:not(:disabled):hover { color: var(--text-accent); cursor: pointer; }
+.gt07-phase-button:disabled { opacity: 1; }
+.gt06-timer .gt06-task-caption { overflow-wrap: anywhere; white-space: normal; }
+.gt06-compact .gt07-task-panel { gap: 3px; }
+.gt06-compact .gt07-task-panel h4 { margin: 3px 0 0; }
+.gt06-compact .gt07-selected, .gt06-compact .gt07-file-tasks { gap: 2px; }
+.gt06-compact .gt07-task-row { gap: 2px; padding: 2px 4px; }
+.gt06-compact .gt07-task-row .gt06-icon { flex-basis: 23px; width: 23px; height: 23px; }
+.gt06-compact .gt07-comment-row textarea { min-height: 22px; padding-block: 2px; }
+.gt07-history-note a { color: var(--text-accent); cursor: pointer; }

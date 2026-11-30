@@ -1,15 +1,15 @@
-# Goodtime Bridge v0.6 (beta)
+# Goodtime Bridge v0.7.0
 
-An independent Obsidian Pomodoro and Flow timer with shared task tracking, Goodtime history import/export, and a dockable productivity dashboard.
+Independent Obsidian Pomodoro and Flow timer with task tracking, Goodtime import/export, session history, recovery, backups and a dockable dashboard.
 
-## Build and install
+## Install
 
-This source-targeted upgrade requires the v0.5 repository at commit `686b6140116a663ecf8b3f9e84c52eed0eeaa8bb`, Python 3 and Node.js 20+. Run from the extracted upgrade kit:
+Finish active timers, back up your vault and disable the plugin. Copy the supplied `main.js`, `manifest.json` and `styles.css` into `.obsidian/plugins/pomodoro-timer-fork/`. Keep existing settings and history files. Re-enable the plugin. No build step is needed.
 
-```powershell
-python .\build-v06.py --repo "C:\path\to\fork" --output ".\goodtime-v06" --zip ".\goodtime-bridge-v0.6.zip"
-```
+See [GUIDE.md](GUIDE.md) for settings, headings, task links, migration and backups. See [CHANGELOG.md](CHANGELOG.md) for changes and test status.
 
-The builder leaves the original checkout untouched. Disable the plugin, back up its directory and vault, then copy the built `main.js`, `manifest.json` and `styles.css` into the installed plugin folder. Retain your runtime data and settings. See [GUIDE.md](GUIDE.md) for migration, deletion, backup, labels, templates and troubleshooting, and [CHANGELOG.md](CHANGELOG.md) for changes.
+## Development
 
-The Goodtime SQLite converter is unchanged from v0.5. It was user-tested on Android with the Room v9 backup. This v0.6 upgrade still needs real Obsidian desktop/mobile regression testing.
+The assembled bundle and its maintainable source fragments are included. See [src/README.md](src/README.md). The desktop SQLite converter is unchanged from v0.6; native Android restoration was previously user-verified for the tested backup schema.
+
+Based on eatgrass's Pomodoro Timer, the AmadeusJJ fork, and features from rupel190 and [Barrel-Titor](https://github.com/Barrel-Titor/obsidian-pomodoro-timer). MIT license; see [LICENSE](LICENSE). This release is a beta and has not been manually tested in live Obsidian.

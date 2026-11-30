@@ -1,0 +1,23 @@
+{
+  "entry": "bridge/00-entry.js",
+  "modules": [
+    "heading-policy.js",
+    "task-service.js",
+    "task-panel.js",
+    "reminders.js",
+    "native-phase-policy.js"
+  ],
+  "fragments": [
+    "bridge/10-model.js",
+    "bridge/20-runtime-state.js",
+    "bridge/30-session-logging.js",
+    "bridge/40-import.js",
+    "bridge/50-management.js",
+    "bridge/60-settings-ui.js",
+    "bridge/70-timer-view.js",
+    "bridge/80-dashboard.js",
+    "bridge/85-migration.js",
+    "bridge/90-chart.js",
+    "bridge/99-lifecycle.js"
+  ]
+}

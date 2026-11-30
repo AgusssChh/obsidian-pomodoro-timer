@@ -28,3 +28,6 @@ __pycache__/
 *.pyc
 node_modules/
 .env
+
+goodtime-import-history.json*
+backup main.js.before-goodtime*

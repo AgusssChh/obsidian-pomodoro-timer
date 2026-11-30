@@ -2,7 +2,23 @@
 
 ## Upgrade safely
 
-Use the exact v0.5 commit in a clean local checkout. If your repository has later edits, create a separate checkout with `git worktree add --detach ../goodtime-v05-base 686b6140116a663ecf8b3f9e84c52eed0eeaa8bb`. Run the build command in README with that directory as `--repo`. The builder requires unique source anchors, checks assembled JavaScript syntax and runs helper tests before publishing an output directory. Never replace the plugin with individual patch fragments. If a build fails, keep your working v0.5 installation and share the error.
+Install the assembled `main.js`, `manifest.json`, and `styles.css` from the release ZIP. Finish active and paused timers, resolve pending writes, close Obsidian, and back up the vault and plugin folder first. Preserve `data.json`, `goodtime-settings.json`, `goodtime-session-index.json`, and `goodtime-exclusions.json`. No builder is needed. Test in a mirror before upgrading the main vault. Do not overwrite a main vault index with a different mirror's index; export/import enriched JSON if the vaults have independent changes.
+
+## Log sections
+
+In Logging, choose an independent heading title and level (H1–H6 or no heading) for daily, weekly, specific-file and task-note destinations. Existing enabled daily/task sections are upgraded to H2. A matching title and level is reused; otherwise a heading is created. A repeated matching heading is an error rather than an arbitrary destination. Fix the duplicate or choose another heading, then retry unsaved session logs. Existing logs are not automatically relocated. Prefer saving to task file takes priority over the normal destination; a per-note override may use an existing heading or no heading. The section ends at the next heading, including a child heading.
+
+## Task panels and session comments
+
+Use TASK to browse tasks in the tracked note, filter by All, Todo, In progress, or Completed, and search their descriptions. Use FILE for the tracked file and pinning. Markdown in descriptions is rendered without embedding the source note. The first selected task is primary; additional selections are secondary. Promote or remove tasks from the active selection. The primary task is the only destination/counter target; secondary tasks are references in the same session, not separate durations. Counters are incremented after successful completed or explicitly finished native work logs when task tracking is enabled, not on imported or Flow records. A write/counter interruption can leave a count short rather than incrementing it twice.
+
+Use **Quick Start Selected Task** with the cursor on a checklist line in the editor, or use the task-link selection command and enter a block link such as `[[Project#^task-id]]`. A task without a block ID receives a stable one when explicitly selected; existing IDs, Tasks emoji metadata, Dataview fields and indentation are preserved. Duplicate IDs and stale ambiguous lines fail safely. This does not add a button to Tasks query results or implement the Tasks plugin's own API.
+
+The session comment field stays in place until cleared; changes update the active session draft. Comments export as notes, and enriched JSON also retains secondary task references. The custom fields `comment` and `secondary_tasks` are available. Do not enter private comments in public test files.
+
+## Phase switching and early finish
+
+Switching a running Pomodoro to its other phase pauses and stashes the original progress; switch back before starting the other phase to resume it. Starting the other phase commits the original elapsed, unlogged segment once. The checkpoint excludes offline time. Finish early & advance saves the elapsed phase, optionally starts the next phase when auto-start is enabled, and counts the primary work task once if tracking is enabled. Reset remains a discard action for unfinished ordinary Pomodoro progress. Continue-after-zero preserves its completed checkpoint and saves only unlogged overtime.
 
 ## Timer and settings
 
@@ -20,7 +36,7 @@ The index stores exact metadata; the Markdown log is the presence marker for his
 
 Choose Custom placeholders in Logging. Click or drag a field into the textarea; click is the mobile fallback. The reference is automatically appended. Templates are one line. Example: `- {{icon}} {{begin}}–{{end}} · {{duration}} · {{label}} · {{task}}`.
 
-Fields: `type`, `icon`, `duration`, `duration_seconds`, `begin`, `end`, `date`, `label`, `tag`, `task` (note basename), `task_name`, `task_block`, `source`, `interruptions`, `notes`. Existing Templater support is retained through the original renderer option. Reformat existing session logs via the existing migration command, preview first and retain backups.
+Fields: `type`, `icon`, `duration`, `duration_seconds`, `begin`, `end`, `date`, `label`, `tag`, `task` (note basename), `task_name`, `task_block`, `source`, `interruptions`, `notes`, `comment`, `secondary_tasks`. Existing Templater support is retained through the original renderer option. Reformat existing session logs via the existing migration command, preview first and retain backups.
 
 ## Dashboard
 
@@ -36,4 +52,4 @@ The existing desktop Goodtime SQLite GUI and converter remain separate utilities
 
 ## Troubleshooting
 
-Use Data & backup → Diagnostics. If the builder reports a missing anchor, send the exact error and your local source ZIP. Actual Obsidian API/UI compatibility, notifications, timer transitions and drag/drop need regression testing on desktop and mobile. This upgrade is a beta; do not run it against your only copy of a vault.
+Use Data & backup → Diagnostics. If a log fails, inspect Diagnostics and Retry unsaved session logs. If a regression occurs, restore the backed-up three release files and matching data from your vault backup. Actual Obsidian API/UI compatibility, notifications, timer transitions and drag/drop need regression testing on desktop and mobile. This assembled release is a beta; do not run it against your only copy of a vault.

@@ -1,7 +1,7 @@
 {
   "id": "pomodoro-timer-fork",
   "name": "Pomodoro Timer Fork",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "minAppVersion": "0.15.0",
   "description": "A pomodoro timer that helps manage your daily focus",
   "author": "AgusssChh",

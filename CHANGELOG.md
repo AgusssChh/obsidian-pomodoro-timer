@@ -1,3 +1,17 @@
+# v0.7.1 — stability and task integration
+
+- Persistent inbox content fingerprints, single-flight scans, stop command, duplicate no-change history suppression, manifest-based version reporting.
+- Reuse misplaced task block IDs; refuse ambiguous multiple IDs; initialize counters automatically; primary and optional secondary task references, Flow work counter updates.
+- Search and clear selected note, optional in-progress task selection, optional completion review with comment.
+- Separate auto-start focus/rest preferences; shared profiles retain both.
+- Bulk select all or filtered sessions; archive/unarchive marked sessions, exclude archived records from dashboard by default.
+- Optional historical heading relocation with preview, backup, guarded undo and optional removal of empty old headings.
+- Consistent dashboard command naming. Existing SQLite converter unchanged.
+
+Validation: 14 v0.6 helper groups, 23 v0.7 helper groups, 16 assembled mocked-runtime groups, 7 new targeted helper groups and 6 SQLite groups passed. Live desktop/mobile UI, inbox persistence across real restarts, bulk archive UI and completion dialog remain unverified. Multiple task IDs must be reconciled manually; legacy unmarked sessions must be migrated before archiving. Task counters are not decremented on deletion. Rendered Tasks-query buttons are not implemented.
+
+---
+
 # Changelog
 
 ## 0.7.0

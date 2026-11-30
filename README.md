@@ -1,4 +1,4 @@
-# Goodtime Bridge v0.7.0
+# Goodtime Bridge v0.7.1
 
 Independent Obsidian Pomodoro and Flow timer with task tracking, Goodtime import/export, session history, recovery, backups and a dockable dashboard.
 

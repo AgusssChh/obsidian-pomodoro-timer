@@ -53,3 +53,12 @@ The existing desktop Goodtime SQLite GUI and converter remain separate utilities
 ## Troubleshooting
 
 Use Data & backup → Diagnostics. If a log fails, inspect Diagnostics and Retry unsaved session logs. If a regression occurs, restore the backed-up three release files and matching data from your vault backup. Actual Obsidian API/UI compatibility, notifications, timer transitions and drag/drop need regression testing on desktop and mobile. This assembled release is a beta; do not run it against your only copy of a vault.
+
+## v0.7.1
+
+- Stop automatic inbox imports via the command palette. Unchanged files are skipped on scheduled scans; manual scans deliberately recheck. Move already processed files out of the inbox if desired.
+- In either timer, search for a note using the magnifying glass, or clear it with X. Enable follow mode to resume tracking the active file.
+- In Labels & tasks, configure primary/secondary task references, optional completion review, and automatic selection of in-progress tasks. A completed tracked work segment initializes or increments the primary counter. A secondary reference does not create another session. Do not manually delete an existing block ID that historical sessions reference.
+- In Logging, use Move existing logs after changing a heading, or run Goodtime: Move historical logs to another heading. Review scope, source and destination carefully; Any section includes all recognized marked records in that scope. Preview before applying. Undo last reformat restores unchanged notes.
+- In Manage session logs, filter by status and search terms, then select filtered or select all (including records outside the filter). Archive retains metadata and log lines; unarchive reverses it. Archived records remain exportable, and the dashboard hides them by default. Migrate legacy unmarked records first. Deletion removes generated references but does not decrement task counters.
+- Auto-start rest and auto-start focus are independent. Review both settings after updating.

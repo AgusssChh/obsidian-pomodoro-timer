@@ -31,3 +31,6 @@ node_modules/
 
 goodtime-import-history.json*
 backup main.js.before-goodtime*
+
+goodtime-heading-migration-*.json
+goodtime-archive-*.json

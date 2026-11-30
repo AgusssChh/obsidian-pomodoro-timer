@@ -200,3 +200,8 @@ If your plugin does not need CSS, delete this file.
 .gt06-compact .gt07-task-row .gt06-icon { flex-basis: 23px; width: 23px; height: 23px; }
 .gt06-compact .gt07-comment-row textarea { min-height: 22px; padding-block: 2px; }
 .gt07-history-note a { color: var(--text-accent); cursor: pointer; }
+
+/* v0.7.1 note picker */
+.gt071-note-choice {display:block;white-space:normal;text-align:left;width:100%;height:auto;min-height:30px;margin:4px 0;overflow-wrap:anywhere;}
+.gt07-task-header {min-width:0;}
+.gt07-task-header .gt06-icon {flex:0 0 auto;}

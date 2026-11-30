@@ -47,5 +47,20 @@ const HeadingPolicy=(()=>{
     if(end<lines.length&&lines[end]?.trim())additions.push('');
     lines.splice(end,0,...additions);if(lines.at(-1)!=='')lines.push('');return lines.join(nl);
   };
-  return {levels,level,name,target,upgrade,route,scan,insert};
+  const relocate=(old,from,to,isSession,table={},removeEmpty=false)=>{
+    if(from&&to&&from.name===to.name&&from.level===to.level)return {text:old,count:0};
+    const nl=old.includes('\r\n')?'\r\n':'\n',lines=old.split(/\r?\n/),{headings,ignored}=scan(lines);
+    let start=-1,end=lines.length,headingEnd=-1;
+    if(from){const hits=headings.filter(h=>h.level===from.level&&h.name===from.name);if(hits.length>1)throw Error('Ambiguous source heading: '+from.name);if(!hits.length)return {text:old,count:0};start=hits[0].index;headingEnd=start+(/^ {0,3}#{1,6}\s/.test(lines[start])?1:2);end=headings.find(h=>h.index>start)?.index??lines.length;}
+    const remove=new Set(),moved=[];
+    for(let i=from?headingEnd:0;i<end;i++)if(!ignored.has(i)&&isSession(lines[i])){remove.add(i);moved.push(lines[i]);}
+    if(!moved.length)return {text:old,count:0};
+    // Remove only exact generated table header + separator if every contiguous row moved.
+    if(table.header&&table.separator)for(let i=0;i<lines.length-2;i++)if(!ignored.has(i)&&lines[i]===table.header&&lines[i+1]===table.separator){let j=i+2;while(j<lines.length&&!ignored.has(j)&&/^\|.*\|\s*$/.test(lines[j]))j++;if(j>i+2&&Array.from({length:j-i-2},(_,k)=>i+2+k).every(k=>remove.has(k))){remove.add(i);remove.add(i+1);}}
+    // Do not remove a heading that owns child sections, even if its direct content is empty.
+    if(from&&removeEmpty&&lines.slice(headingEnd,end).every((l,j)=>!l.trim()||remove.has(headingEnd+j))){const following=headings.find(h=>h.index>start);if(!following||following.level<=from.level){for(let i=start;i<end;i++)remove.add(i);}}
+    let text=lines.filter((_,i)=>!remove.has(i)).join(nl);for(const row of moved)text=insert(text,row,to,table);
+    return {text,count:moved.length};
+  };
+  return {levels,level,name,target,upgrade,route,scan,insert,relocate};
 })();

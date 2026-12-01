@@ -1,39 +1,38 @@
-# v0.7.1 — stability and task integration
-
-- Persistent inbox content fingerprints, single-flight scans, stop command, duplicate no-change history suppression, manifest-based version reporting.
-- Reuse misplaced task block IDs; refuse ambiguous multiple IDs; initialize counters automatically; primary and optional secondary task references, Flow work counter updates.
-- Search and clear selected note, optional in-progress task selection, optional completion review with comment.
-- Separate auto-start focus/rest preferences; shared profiles retain both.
-- Bulk select all or filtered sessions; archive/unarchive marked sessions, exclude archived records from dashboard by default.
-- Optional historical heading relocation with preview, backup, guarded undo and optional removal of empty old headings.
-- Consistent dashboard command naming. Existing SQLite converter unchanged.
-
-Validation: 14 v0.6 helper groups, 23 v0.7 helper groups, 16 assembled mocked-runtime groups, 7 new targeted helper groups and 6 SQLite groups passed. Live desktop/mobile UI, inbox persistence across real restarts, bulk archive UI and completion dialog remain unverified. Multiple task IDs must be reconciled manually; legacy unmarked sessions must be migrated before archiving. Task counters are not decremented on deletion. Rendered Tasks-query buttons are not implemented.
-
----
-
 # Changelog
 
-## 0.7.0
+## 0.8.0
 
-- Shared destination-aware heading policy with independent levels, per-note overrides, scoped tables and duplicate-heading protection.
-- Dedicated task service and shared TASK/FILE panels; primary/secondary selection, search, status filters, Markdown descriptions, block-link and editor quick start.
-- Session comments, secondary task references in enriched history, indentation-safe primary counters and clickable saved-session reminders.
-- Early finish and persistent paused-phase switching; fixes continue-after-zero settings propagation.
-- Isolated policy/UI modules and named source fragments with reproducible assembly; directly installable bundle included.
-- Existing v0.6 data and Goodtime converter preserved.
+### Calendar and reporting
+- Added a configurable local day-start time (default `00:00`). Sessions before the boundary are assigned to the previous logical day for daily/weekly note routing, date placeholders, dashboard periods, totals and heatmaps.
+- Added `CalendarPolicy`, using local calendar arithmetic instead of subtracting a fixed 24 hours so daylight-saving transitions are handled correctly.
+- Added dashboard title visibility and customizable date formatting.
+- Consolidated dashboard period navigation and refresh; custom date inputs are visible only for the custom-range period.
+- Added focus/rest pie charts and selectable, draggable combined-history columns.
+- Removed the duplicate heatmap hover tooltip trigger; each cell now uses one native tooltip.
 
-Validation: 14 previous helper groups, 23 new helper groups, 16 assembled-runtime groups in a mocked Obsidian host, and 6 SQLite tests passed. Actual Obsidian desktop/mobile UI and this release on Android remain untested. Upstream TODOs for duplicate per-task log fan-out and end-confirmation overlay are not implemented.
+### Pomodoro profiles and timers
+- Added optional short/long break durations, configurable completed-focus cycle length and persistent progress.
+- Added optional sessions-remaining indicator before a long break.
+- Extended profile save/apply to preserve long-break options while accepting legacy profiles.
+- Applied the same break-cycle policy to normal completion and the explicit early-finish-and-advance path.
+- Split automatic phase start into independent auto-start-break and auto-start-focus decisions.
+- Added clickable Pomodoro digits for a one-session duration override and ±5-minute controls.
+- Added clickable Flow digits for a focus goal and ±5-minute goal adjustment; goal changes never alter logged elapsed time.
+- Added an optional reminder after one uninterrupted hour of Flow focus.
+- Added font weight, icon mode, rectangle face, improved digits-only padding and hide-seconds options.
 
-## 0.6.0 beta
+### Tasks and templates
+- Added `{{task_link}}` and `{{task_time_link}}` reverse-link placeholders. Links include the task note path and block ID where available; the visible alias can be a concise task name or timestamp.
+- Added independent cleanup options for Markdown links, wiki links, Dataview fields, Tasks emoji metadata, tags and task block IDs in `{{task_name}}` only.
+- The plugin's `[🍅:: ...]` field and unrelated emoji such as ☕ are preserved by the task-name cleanup filters.
+- Clarified that inline-task selection is available from the timer toolbar and command palette as well as settings.
 
-- Shared clock renderer and compact toolbar; phase-aware Flow clock and optional rest-used counter.
-- Seven settings categories, scalar reset controls, default Pomodoro durations, profiles and label/tag mapping modes.
-- Basename task captions, stable task-block grouping and history links.
-- Reviewed session deletion, note backups, guarded undo, import exclusions and pending-write cleanup.
-- Manual and periodic history backups, missing-index recovery, no competing sync engine.
-- Combined focus/rest chart modes and immediate interactive crosshair details.
-- Click/drag custom-template fields; concise README and separate guide.
-- Preserve v0.5 importer/exporter, timer engine, recovery, reference compatibility and tested SQLite converter.
+### Under the hood
+- Added isolated `CalendarPolicy`, `BreakCyclePolicy`, `TaskNamePolicy` and `DashboardColumnsPolicy` policy boundaries.
+- Added comments around DST handling, timer completion interception, one-shot duration application, task-field sanitization and dashboard column ordering.
+- Preserved the v0.7.1 plugin ID, session IDs, compact references, Goodtime import/export and SQLite conversion format.
 
-Validation status: source-targeted patches and helper fixtures checked locally. Complete bundle assembly and real Obsidian UI/runtime checks require the published v0.5 checkout. No remote commit was made.
+### Verification
+- JavaScript syntax validation passed.
+- 30 pure-helper regression tests and 18 static integration checks passed, including DST boundaries, break cycles, task metadata cleanup, reverse links, logical-day analytics and dashboard column policies.
+- Manual Obsidian desktop/mobile verification remains required.

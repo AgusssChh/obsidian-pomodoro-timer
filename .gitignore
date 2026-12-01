@@ -28,6 +28,7 @@ __pycache__/
 *.pyc
 node_modules/
 .env
+test
 
 goodtime-import-history.json*
 backup main.js.before-goodtime*
